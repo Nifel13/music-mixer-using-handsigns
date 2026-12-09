@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hand-sign music mixer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Hand-sign music mixer</h1>
+      <p class="now">Now playing: <strong id="now-playing">nothing yet</strong></p>
+    </header>
+
+    <section class="stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+
+      <div class="start" id="start-panel">
+        <p>Mix music with your hands. Your camera stays on this device: hand tracking runs in your browser.</p>
+        <button id="start-btn" type="button">Turn on camera and play</button>
+        <p class="status" id="status" role="status"></p>
+      </div>
+
+      <div class="meters" aria-live="off">
+        <div class="meter"><span>Volume</span><meter id="m-volume" min="0" max="1.5" value="0.5"></meter><output id="o-volume">0.50</output></div>
+        <div class="meter"><span>Pitch</span><meter id="m-pitch" min="0.25" max="4" value="1"></meter><output id="o-pitch">1.00×</output></div>
+        <div class="meter"><span>Speed</span><meter id="m-speed" min="1" max="2.5" value="1"></meter><output id="o-speed">1.00×</output></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="legend">
+        <h2>Gestures</h2>
+        <ul>
+          <li><b>Volume:</b> spread or close your two index fingers.</li>
+          <li><b>Pitch:</b> open or close the pinch on your <em data-hand="left">left</em> hand.</li>
+          <li><b>Speed:</b> open or close the pinch on your <em data-hand="right">right</em> hand.</li>
+          <li><b>Next track:</b> point your <em data-hand="left">left</em> index finger below its thumb.</li>
+          <li><b>Previous track:</b> point your <em data-hand="right">right</em> index finger below its thumb.</li>
+        </ul>
+        <p class="hint">Both hands need to be in view. Pitch, speed and volume hold their last value when a hand leaves.</p>
+      </div>
+      <div class="extra">
+        <label class="check"><input type="checkbox" id="swap-hands" /> Swap left and right hands</label>
+        <div class="buttons">
+          <button type="button" id="prev-btn">◀ Prev</button>
+          <button type="button" id="pause-btn">Pause</button>
+          <button type="button" id="next-btn">Next ▶</button>
+        </div>
+        <label class="file">Play your own file <input type="file" id="file-input" accept="audio/*" multiple /></label>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
